@@ -1,0 +1,79 @@
+1. practice/status.ts (about 4 minutes). What does it print? Then change -250 to -1500 and run it again. Then change it to 0. Guess each line first.
+Answer: It will print owes a little because else if block returns true.
+After changing -250 to -1500, it will execute the first if block and print owes a lot.
+After changing it to 0, it will print owes nothing.
+
+
+2. practice/signs.ts (about 4 minutes). It uses a backup value and a ternary. What are the four lines?
+Answer: 
+not counted yet
+0
+no guide
+big groups
+
+3. practice/activity.ts (about 6 minutes). Type it exactly like this, with its mistake. It is Saturday, so it should print one line. Run it, then ask ESLint:
+Now add the one missing line and run both again. Then change "Saturday" in line 1 to "Monday" and run it once more. What prints each time?
+
+Answer:
+When i run as it is with the mistake, it prints 
+Boat on the lake
+Walk to the stupa
+eslint throws an error, expecting a break statement before case
+
+After adding break, it prints 
+Boat on the lake
+eslint returns nothing, it means there is no error rn.
+
+After changing Saturday to monday in line 1, 
+it will print Travel day 
+eslint wont show any errors
+
+
+4. practice/hotel.ts (about 5 minutes). Draw a trace table on paper first, with the columns round, test, paid and nights. Then run it. Does your last row match?
+
+yes. This is how it runs 
+Round	Test (paid < 5000)	Paid (Rs.)	Nights
+1	    0 < 5000 → true	    2000	    1
+2	    2000 < 5000 → true	4000	    2
+3	    4000 < 5000 → true	6000	    3
+4	    6000 < 5000 → false	6000	    3
+
+5. practice/clean.ts (about 7 minutes). A friend typed a price with a comma. Number() cannot read that, so this program takes the comma out first. += joins text too. What does it print?
+Then look inside with the debugger. Click left of line 7 to set a breakpoint. Open a JavaScript Debug Terminal, and run the same command there. At each pause, write down sign and clean, then press F5. On the left, sign is under Block and clean is under Module.
+Answer:
+12500
+continue skips the current loop iteration when a condition is true. += can join strings together, not just add numbers. The debugger helped me see how sign and clean change during each iteration.
+
+6. practice/water.ts (about 5 minutes). Write this one yourself. The group buys water for Rs 50 a day. Write a for loop that counts from day 1 to day 5. Each round adds 50 to a total and prints the total so far. Trace it on paper first, with the columns day and total. It must print:
+    Day 1: Rs 50
+    Day 2: Rs 100
+    Day 3: Rs 150
+    Day 4: Rs 200
+    Day 5: Rs 250
+
+Answer: done in water.ts
+
+7.practice/plan.ts (about 5 minutes). Ram can only pay Rs 750 a week. Copy the app into a practice file, then change the copy:
+
+    cp split.ts practice/plan.ts
+    code practice/plan.ts
+
+   Look at the name on the tab in VS Code. It must say plan.ts, not split.ts. Change both 1000s on line 63 to 750. On paper first: how many weeks now, and what is the last payment?
+
+    node practice/plan.ts
+Answer:
+
+Total weeks required: 5 weeks.
+
+Last payment: Rs 100.
+
+
+8.
+
+
+
+
+
+
+
+
