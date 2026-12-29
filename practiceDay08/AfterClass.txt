@@ -1,0 +1,98 @@
+1. practice/taxi.ts (about 5 minutes). What are the three lines? Look at the third call.
+Now write taxi again as a one-line arrow function, in place of lines 1 to 3. Run it again. The three lines must stay the same.
+Answer:
+The tree lines are 
+500
+600
+500
+const taxi = (km: number, rate= 50) => km * rate;
+
+2. practice/stack.ts (about 5 minutes). What does it print? Then answer on paper: while line 2 is running, which calls are not finished yet? Write the pile, the newest call on top.
+
+It prints Gita paid 4000.
+1. report("Gita", 4000)
+2. line("Gita", 4000)
+3. rs(4000) ← Newest call on top.
+All three are unfinished because JavaScript is still waiting for rs() to return before completing the other functions.
+
+
+3. Check your pile in the debugger (about 5 minutes).
+   a. In VS Code, open practice/stack.ts.
+   b. Click in the empty space left of the number 2. A red dot appears.
+   c. In the menu, choose Terminal, then New Terminal. Click the small arrow next to the + of the terminal panel, and choose JavaScript Debug Terminal.
+   d. In that terminal, run these two, one at a time:
+
+    cd ~/trip-split
+    node practice/stack.ts
+
+   e. It stops on line 2. Read the Call Stack panel on the left, from the top down. Is it your pile?
+   f. Press F5 to carry on.
+
+Yes, the debugger confirmed my call stack. From top to bottom, the calls were `rs()`, `line()`, and `report()`. This matches my predicted pile.
+
+4. practice/order.ts (about 4 minutes). These four lines are in the wrong order. Type them exactly like this, save, and run it. What kind of error is it? Then move the lines into an order that works. Change no words, only the order. What does it print now?
+
+    return Math.round(amount / parts);
+    console.log(share(1500, 3));
+    }
+    function share(amount: number, parts: number) {
+
+   Run it, before and after:
+
+Before: Typescript syntax error 
+After: 500
+
+5. practice/fix.ts (about 7 minutes). Type it exactly and save. Then run the two commands below, one at a time. Read the stack trace from the top down before you change anything. Which line stopped? Which line is the real mistake?
+
+    function clean(text: string) {
+      return text.trim();
+    }
+    function invite(name: string) {
+      console.log(`Please come, ${clean(name)}!`);
+    }
+    let friend;
+    invite(" Gita ");
+    invite(friend);
+
+   Run these, one at a time:
+
+    node practice/fix.ts
+    npx eslint practice/fix.ts
+
+   The second invite is for Hari. Change line 7 to const friend = "Hari"; Save, and run node practice/fix.ts again.
+
+Done. The error in the first run was because when i pass freind in the function invite(friend), it is expecting an string value which then the function clean tries to trim. Since, invite(friend) is not string, if we change it to invite("friend") it will work. Or if we want to keep invite(friend) as it is we need to declare friend first and assign string. like we did in const friend = "Hari".
+
+
+6. practice/pernight.ts (about 7 minutes). Write a function perNight. Two numbers go in: total and nights. The price of one night comes back, rounded to whole rupees. When nights is 0 or less, it throws an error. The message is Bad nights, a colon, and the number. Then print three calls:
+
+    console.log(perNight(6000, 2));
+    console.log(perNight(6000, 4));
+    console.log(perNight(6000, 0));
+
+   Run it:
+
+    node practice/pernight.ts
+
+   It must print 3000, then 1500, and then stop with an error. This line must be in the error:
+
+    Error: Bad nights: 0
+
+Code in pernight.ts
+
+7. practice/even.ts (about 5 minutes). Write one small function from nothing, the way we did in class.
+   a. First on paper: how can code tell if a number is even? Think of the sign %, from Day 6. Write the idea in one sentence.
+   b. Then decide the three things:
+
+    What goes in: one number.
+    What comes out: true when the number is even, false when it is not.
+    One example: isEven(4) gives true.
+
+   c. Write the function isEven in practice/even.ts. One line between the { } is enough.
+   d. Add this as the last line. Write down the three answers, then run it:
+
+    console.log(isEven(4), isEven(7), isEven(0));
+
+   Run it:
+
+    node practice/even.ts
