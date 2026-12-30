@@ -1,0 +1,71 @@
+1. practice/snacks.ts (about 4 minutes). What are the four lines?
+
+Answer:
+4
+noodles
+biscuits
+undefined
+
+2. practice/fuel.ts (about 5 minutes). Four friends filled the jeep three times. At one stop they paid nothing. What does it print? Did fills change?
+console.log(real);  //[1200,800,1500]
+console.log(each);  //[300,200,375]
+console.log(fills.length, real.length, total); //4,3,3500
+console.log(fills.find((amount) => amount < 1000)); //800
+
+No,the fills array with stay the same.
+
+
+3. practice/copies.ts (about 6 minutes). Draw it first. Write each name: a, b, c, group and same. Draw an arrow from each name to the object or array it points at. How many objects are there? How many arrays? Then write the two lines it prints.
+
+It prints
+900 900 1000
+2
+Objects: 2 (one shared by a and b, and one separate for c).
+Arrays: 1 (shared by group and same).
+
+
+
+4. practice/trek.ts (about 5 minutes). Type it exactly and save. Then run it, and read the error before you change anything. Which line broke, and why?
+
+Then fix it: the last line should print the last walker in capitals. Change one number. Save, and run it again.
+
+//console.log(trek.walkers[2].toUpperCase()); //walkers[2] retuns undefined
+console.log(trek.walkers[trek.walkers.length - 1].toUpperCase());
+
+    
+5. Make practice/owed.ts yourself (about 5 minutes). It starts with these two lines:
+
+    const owed = { Sita: 1200, Ram: 2100 };
+    const payer = "Ram";
+
+   The payer pays back Rs 500. Take 500 off with owed and payer, using square brackets. Write payer in the brackets, not the word Ram. Then loop over Object.keys(owed) and print one line for each friend. The output must be:
+
+    Sita: Rs 1200
+    Ram: Rs 1600
+
+done in owed.ts
+
+6. practice/bus.ts (about 4 minutes). Type it exactly and save. Then run it. What kind of error is it? Then make line 1 real JSON: single quotes on the outside, and double quotes around every key and every string inside. Save, and run it again.
+Answer:
+It was an syntax error.
+const text = '{"seat": "4", "name": "Sita"}';
+
+
+7. Make practice/meals.ts yourself (about 8 minutes). The output must be:
+
+    [ 'Noodles', 'Rice and curry' ]
+    1650
+
+   a. Make an array called meals. It holds three objects, and each one has an item, an amount and a paidBy. Sita paid 600 for Noodles. Hari paid 900 for Rice and curry. Gita paid 150 for Juice.
+   b. Use filter to keep the meals of Rs 500 or more.
+   c. Use map to make a list of their items, and print it.
+   d. Add up all three amounts with a for...of loop, and print the total. Use destructuring in the first line of the loop.
+
+Done in meals.ts
+
+  
+
+
+
+    
+
