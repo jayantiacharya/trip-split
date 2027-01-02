@@ -10,33 +10,30 @@
 */
 
 const meals = [
-    {
-    "item": "Noodles",
-    "amount": 600,
-    "paidBy": "sita"
-    }
-    ,
-    {
-    "item": "Rice and Curry",
-    "amount": 900,
-    "paidBy": "Hari"
-    },
-    {
-    "item": "juice",
-    "amount": 150,
-    "paidBy": "Gita"
-    }
+  {
+    item: "Noodles",
+    amount: 600,
+    paidBy: "sita",
+  },
+  {
+    item: "Rice and Curry",
+    amount: 900,
+    paidBy: "Hari",
+  },
+  {
+    item: "juice",
+    amount: 150,
+    paidBy: "Gita",
+  },
 ];
 
 console.log(meals.filter((meal) => meal.amount >= 500));
 console.log(meals.map((meal) => meal.item));
 
-
 let total = 0;
 
 for (const { amount } of meals) {
-    total = total + amount;
+  total = total + amount;
 }
 
 console.log(total);
-  

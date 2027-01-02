@@ -1,4 +1,3 @@
-
 const owed = { Sita: 1200, Ram: 2100 };
 const payer = "Ram";
 

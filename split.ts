@@ -1,4 +1,3 @@
-
 import { readFileSync } from "node:fs";
 
 // 1. Calculate each person's share
@@ -51,16 +50,14 @@ const friends = ["Sita", "Hari", "Gita", "Ram"];
 const command = readCommand(process.argv[2]);
 
 // 7. Read expenses from JSON
-const costs = JSON.parse(
-  readFileSync("costs.json", "utf8")
-);
+const costs = JSON.parse(readFileSync("costs.json", "utf8"));
 
 // 8. Initialize everyone's balance
 const balances: Record<string, number> = {
   Sita: 0,
   Hari: 0,
   Gita: 0,
-  Ram: 0
+  Ram: 0,
 };
 
 // 9. Process every expense
@@ -81,10 +78,7 @@ for (const { amount, paidBy, sharedBy } of costs) {
 // 10. Calculate total expenses
 const amounts = costs.map((cost) => cost.amount);
 
-const total = amounts.reduce(
-  (sum, amount) => sum + amount,
-  0
-);
+const total = amounts.reduce((sum, amount) => sum + amount, 0);
 
 console.log(`${trip}: ${friends.length} people, ${rs(total)} spent`);
 

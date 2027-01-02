@@ -1,9 +1,9 @@
 function perNight(total: number, nights: number) {
-    if (nights <= 0) {
-        throw new Error(`Bad nights: ${nights}`);
-    }
+  if (nights <= 0) {
+    throw new Error(`Bad nights: ${nights}`);
+  }
 
-    return Math.round(total / nights);
+  return Math.round(total / nights);
 }
 
 console.log(perNight(6000, 2)); // 3000
