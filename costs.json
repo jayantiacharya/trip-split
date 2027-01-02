@@ -1,0 +1,26 @@
+[
+  {
+    "item": "Bus to Pokhara",
+    "amount": 2400,
+    "paidBy": "Sita",
+    "sharedBy": ["Sita", "Hari", "Gita", "Ram"]
+  },
+  {
+    "item": "Hotel",
+    "amount": 6000,
+    "paidBy": "Hari",
+    "sharedBy": ["Sita", "Hari", "Gita", "Ram"]
+  },
+  {
+    "item": "Dinner",
+    "amount": 4000,
+    "paidBy": "Gita",
+    "sharedBy": ["Sita", "Hari", "Gita", "Ram"]
+  },
+  {
+    "item": "Boat ride",
+    "amount": 1500,
+    "paidBy": "Ram",
+    "sharedBy": ["Sita", "Gita", "Ram"]
+  }
+]

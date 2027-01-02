@@ -1,32 +1,26 @@
+import { readFileSync } from "node:fs";
 
-function calculateTotal(amounts: number[]) {
-  let total = 0;
-
-  for (const amount of amounts) {
-    total = total + amount;
+// 1. Calculate each person's share
+function share(amount: number, parts: number) {
+  if (amount < 0) {
+    throw new Error(`Bad amount: ${amount}`);
   }
 
-  return total;
+  return Math.round(amount / parts);
 }
 
-function calculateShare(total: number, people: number) {
-  return Math.round(total / people);
-}
-
-function calculateBalance(paid: number, share: number) {
-  return paid - share;
-}
-
+// 2. Display payment status
 function status(name: string, balance: number) {
   if (balance < 0) {
-    return `${name} owes Rs ${-balance}`;
+    return `${name} owes ${rs(-balance)}`;
   } else if (balance > 0) {
-    return `${name} gets back Rs ${balance}`;
+    return `${name} gets back ${rs(balance)}`;
   } else {
     return `${name} is settled`;
   }
 }
 
+// 3. Create a weekly payment plan
 function plan(name: string, owed: number, perWeek = 1000) {
   let left = owed;
   let week = 0;
@@ -37,56 +31,83 @@ function plan(name: string, owed: number, perWeek = 1000) {
     left = left - pay;
     week++;
 
-    console.log(`Week ${week}: ${name} pays Rs ${pay}`);
+    console.log(`Week ${week}: ${name} pays ${rs(pay)}`);
   }
 }
 
+// 4. Format amounts
 const rs = (amount: number) => `Rs ${amount}`;
 
-// Trip information
+// 5. Read command from terminal
+function readCommand(word = "report") {
+  return word.toLowerCase();
+}
+
+// 6. Trip information
 const trip = "Pokhara trip";
-const people = 4;
+const friends = ["Sita", "Hari", "Gita", "Ram"];
 
-const sitaPaid = 2400;
-const hariPaid = 6000;
-const gitaPaid = 4000;
-const ramPaid = 0;
+const command = readCommand(process.argv[2]);
 
-// Calculate total
-const total = calculateTotal([
-  sitaPaid,
-  hariPaid,
-  gitaPaid,
-  ramPaid
-]);
+// 7. Read expenses from JSON
+const costs = JSON.parse(readFileSync("costs.json", "utf8"));
 
-// Calculate each person's share
-const each = calculateShare(total, people);
+// 8. Initialize everyone's balance
+const balances: Record<string, number> = {
+  Sita: 0,
+  Hari: 0,
+  Gita: 0,
+  Ram: 0,
+};
 
-// Calculate balances
-const sitaBalance = calculateBalance(sitaPaid, each);
-const hariBalance = calculateBalance(hariPaid, each);
-const gitaBalance = calculateBalance(gitaPaid, each);
-const ramBalance = calculateBalance(ramPaid, each);
+// 9. Process every expense
+for (const { amount, paidBy, sharedBy } of costs) {
+  if (!friends.includes(paidBy)) {
+    throw new Error(`Unknown friend: ${paidBy}`);
+  }
 
-// Display trip information
-console.log(`${trip}: ${people} people, ${rs(total)} in all`);
-console.log(`Each share: ${rs(each)}`);
+  const each = share(amount, sharedBy.length);
 
-// Check whether balances add up to zero
-const check =
-  sitaBalance + hariBalance + gitaBalance + ramBalance;
+  balances[paidBy] = balances[paidBy] + amount;
 
-const message =
-  check === 0 ? "Balances add up to 0" : "Balances are wrong";
+  for (const name of sharedBy) {
+    balances[name] = balances[name] - each;
+  }
+}
 
-console.log(message);
+// 10. Calculate total expenses
+const amounts = costs.map((cost) => cost.amount);
 
-// Display everyone's payment status
-console.log(status("Sita", sitaBalance));
-console.log(status("Hari", hariBalance));
-console.log(status("Gita", gitaBalance));
-console.log(status("Ram", ramBalance));
+const total = amounts.reduce((sum, amount) => sum + amount, 0);
 
-// Ram's weekly payment plan
-plan("Ram", -ramBalance);
+console.log(`${trip}: ${friends.length} people, ${rs(total)} spent`);
+
+// 11. Run the requested command
+switch (command) {
+  case "report":
+    for (const name of Object.keys(balances)) {
+      console.log(status(name, balances[name]));
+    }
+    break;
+
+  case "plan":
+    for (const name of friends) {
+      if (balances[name] < 0) {
+        plan(name, -balances[name]);
+      }
+    }
+    break;
+
+  case "costs":
+    for (const cost of [...costs].sort((a, b) => b.amount - a.amount)) {
+      console.log(`${rs(cost.amount)} ${cost.item}, paid by ${cost.paidBy}`);
+    }
+    break;
+
+  case "help":
+    console.log("Commands: report, plan, costs, help");
+    break;
+
+  default:
+    console.log(`Unknown command: ${command}`);
+}
