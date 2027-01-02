@@ -1,0 +1,41 @@
+1. practice/riders.ts (about 5 minutes). It counts how many times each friend rode in the front seat. What are the two lines it prints?
+
+Map(3) { 'Sita' => 1, 'Ram' => 3, 'Gita' => 1 }
+1 undefined
+
+2. Who rode in front most often? (about 5 minutes) Leave an empty line at the end of practice/riders.ts, then add this:
+
+Ram rode 3 times. when it checks the condition 3>1>0 
+
+3. practice/booked.ts (about 4 minutes). A Set of bus seats that are booked. What are the two lines?
+set removes duplicate
+booked.size = 2. booked.has(7) = true, booked.has(9)= false 
+set(1) {4}
+ 
+
+4. practice/homestay.ts (about 6 minutes). Read the interface first. What does Node print? What does tsc say, and about which line?
+The name of a homestay should never change. So delete line 10, save, and run both again. What is different now?
+
+Before:
+Node prints
+undefined Hari
+Landruk
+Tsc says: Cannot assign to 'name' because it is a read-only property.
+
+After:
+undefined Hari
+Ghandruk
+Tsc shows no error 
+
+5. practice/rupees.ts (about 6 minutes). Write a function toRupees yourself. It takes one amount, a number or a text, like 800 or "700". It always gives back a number. Check with typeof, and use Number() for the text. Label what it gives back. Then add this last line:
+Code done in rupees.ts
+
+6. practice/ticket.ts (about 6 minutes). A trip is a flight that leaves from a gate, or a boat with a rower. Type it, then run both commands. What do Node and tsc say?
+
+Gate 12
+Gate undefined
+
+Property 'gate' does not exist on type 'Flight | Boat'.
+Property 'gate' does not exist on type 'Boat'.
+    
+fixed 
